@@ -1,0 +1,41 @@
+using https://www.twilio.com/blog/an-introduction-to-building-desktop-applications-with-electron
+CMD:
+
+D:\
+cd League Electron APp
+npm start  (node starten)
+npm run    (Projekt ausführen)
+
+"Der Befehl "electron" ist entweder falsch geschrieben oder
+konnte nicht gefunden werden."
+
+-> Solution: install electron modules: npm i -g electron
+
+script.js not working? 
+-> Solution: load before end of body-Tag, instead of head.
+
+Notifications not working?
+-> Solution: add "contextIsolation: false" in main.js, so node can use its default packages
+
+
+
+
+npm install installiert die packages ausm package json
+npm start ums einmalig laufen zu lassen
+später packagen mit ?
+Electron-builder prunen, damit des ganze wesentlich kleiner wird mit nur den benätigten dependancies.
+
+
+- DONE Des # im username muss für opgg in %23 sanitized werden
+- DONE Für xdx gg als zweiten Links muss es in - sanitized werden
+- DONE Für championmasterylookup in % und &region=EUW&lang=de_DE
+- DONE ADVERTISEMENT Blöcke ausblenden, quasi JS und dann des parent element ausblenden
+- DONE add ability to open summoner name in new tab?
+    - at least forward and back buttons
+- ? Button mit help file overlay
+- add search function in championmasterylookup
+
+
+In regedit im Windows MUI Cache waren die Strings noch hinterlegt, die updaten sich ned so schnell... kann ma manuell löschen damit der neue Text genommen wird.
+needs npm audit fix --force on mac to update packages - done
+tweak closing button sizes for mac, as the windows overrides arent needed there

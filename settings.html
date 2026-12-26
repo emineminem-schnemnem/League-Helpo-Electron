@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div id="titlebar">
+    <span class="brand">⚙ Settings</span>
+    <button class="close-btn" onclick="closeWindow()">✕</button>
+</div>
+
+<div class="settings-body">
+
+    <!-- Summoner -->
+    <div>
+        <div class="section-title">Summoner</div>
+        <label>Riot ID</label>
+        <div class="riotid-row">
+            <input type="text" id="inp-username" placeholder="Username">
+            <span class="riotid-sep">#</span>
+            <input type="text" id="inp-tag" placeholder="TAG" class="riotid-tag">
+        </div>
+        <p class="hint">Used in OP.GG, XDX.GG, and other profile URLs.</p>
+
+        <div class="region-row" id="region-row">
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Extra Tabs -->
+    <div>
+        <div class="section-title">Custom Tabs</div>
+        <div class="extra-tab-list" id="extra-tab-list"></div>
+        <button class="add-tab-btn" onclick="addExtraTab()">+ Add Tab</button>
+    </div>
+
+</div>
+
+<div class="settings-footer">
+    <button class="btn-cancel" onclick="closeWindow()">Cancel</button>
+    <button class="btn-save"   onclick="save()">Save & Apply</button>
+</div>
+
+<script>
+const REGIONS = ['EUW', 'EUNE', 'NA', 'KR', 'OCE', 'BR', 'LAN', 'LAS', 'RU', 'TR', 'JP'];
+let selectedRegion = 'EUW';
+let extraTabs = [];
+
+function closeWindow() { api.closeSettings(); }
+
+function buildRegions() {
+    const row = document.getElementById('region-row');
+    row.innerHTML = REGIONS.map(r => `
+        <button class="region-btn ${r === selectedRegion ? 'selected' : ''}"
+                onclick="selectRegion('${r}')">${r}</button>`).join('');
+}
+
+function selectRegion(r) {
+    selectedRegion = r;
+    buildRegions();
+}
+
+function renderExtraTabs() {
+    const list = document.getElementById('extra-tab-list');
+    list.innerHTML = extraTabs.map((t, i) => `
+        <div class="extra-tab-item">
+            <input type="text" placeholder="Label" value="${t.label || ''}"
+                   oninput="extraTabs[${i}].label = this.value">
+            <input type="text" placeholder="https://..." value="${t.url || ''}"
+                   oninput="extraTabs[${i}].url = this.value">
+            <button class="del-btn" onclick="removeTab(${i})">✕</button>
+        </div>`).join('');
+}
+
+function addExtraTab() {
+    extraTabs.push({ label: '', url: '' });
+    renderExtraTabs();
+}
+
+function removeTab(i) {
+    extraTabs.splice(i, 1);
+    renderExtraTabs();
+}
+
+async function save() {
+    const un = document.getElementById('inp-username').value.trim();
+    const tg = document.getElementById('inp-tag').value.trim();
+    await api.storeSet('username',  un);
+    await api.storeSet('tag',       tg);
+    await api.storeSet('region',    selectedRegion);
+    await api.storeSet('extraTabs', extraTabs.filter(t => t.url));
+    await api.settingsSaved();
+}
+
+async function init() {
+    const un = await api.storeGet('username');
+    const tg = await api.storeGet('tag');
+    const rg = await api.storeGet('region');
+    const et = await api.storeGet('extraTabs');
+
+    document.getElementById('inp-username').value = un || '';
+    document.getElementById('inp-tag').value      = tg || '';
+    selectedRegion = rg || 'EUW';
+    extraTabs = et || [];
+
+    buildRegions();
+    renderExtraTabs();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add(`platform-${api.platform}`);
+    init();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "league-helpo",
+  "version": "2.1.0",
+  "description": "League-Helpo",
+  "author": "Dennis Grömer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+ "build": {
+    "appId": "com.leaguehelpo.app",
+    "productName": "League-Helpo",
+    "win": {
+      "target": "portable"
+    }, 
+    "mac": {
+      "target": "dmg"
+    },
+      "portable": {
+    "unpackDirName": "league-helpo"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "settings.html",
+      "main.css",
+      "node_modules/**"
+    ],
+    "asar": true
+  }
+}
